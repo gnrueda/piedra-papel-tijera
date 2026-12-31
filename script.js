@@ -16,26 +16,42 @@ function getHumanChoice() {
     return choice.toLowerCase().trim()
 }
 
-let humanScore = 0
-let computerScore = 0
+function playGame() {
+    let humanScore = 0
+    let computerScore = 0
 
-function playRound(humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-        console.log("¡Es un empate!")
-    } else if (
-        (humanChoice === "piedra" && computerChoice === "tijeras") ||
-        (humanChoice === "tijeras" && computerChoice === "papel") ||
-        (humanChoice === "papel" && computerChoice === "piedra")
-    ) {
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            console.log("¡Es un empate!")
+        } else if (
+            (humanChoice === "piedra" && computerChoice === "tijeras") ||
+            (humanChoice === "tijeras" && computerChoice === "papel") ||
+            (humanChoice === "papel" && computerChoice === "piedra")
+        ) {
+            console.log("¡Ganaste!")
+            humanScore++
+        } else {
+            console.log("Gana la computadora")
+            computerScore++
+        }
+    }
+
+    for (let i = 0; i < 5; i++) {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+
+    if (humanScore === computerScore) {
+        console.log("¡Empate!")
+        console.log(`Resultado final: tú ${humanScore} - computadora ${computerScore}`)
+    } else if (humanScore > computerScore) {
         console.log("¡Ganaste!")
-        humanScore++
+        console.log(`Resultado final: tú ${humanScore} - computadora ${computerScore}`)
     } else {
         console.log("Gana la computadora")
-        computerScore++
+        console.log(`Resultado final: tú ${humanScore} - computadora ${computerScore}`)
     }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection);
+playGame()
