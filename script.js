@@ -10,3 +10,8 @@ function getComputerChoice() {
     }
     return choice
 }
+
+function getHumanChoice() {
+    const choice = prompt("Elige una opción (piedra, papel o tijeras): ")
+    return choice
+}
